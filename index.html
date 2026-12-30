@@ -361,18 +361,13 @@ button{padding:8px 18px;margin-right:8px;font-size:1em;cursor:pointer} .kw{color
 <div id="pop"></div>
 <script>
 const DICT={"государство": "国家", "рынок капитала": "资本市场", "временная мера": "临时措施", "механизм": "机制", "суть": "本质", "субсидия": "补贴", "издержки": "成本、开支", "переход": "转型、过渡", "элита": "精英", "предсказывать": "预测", "падение": "下跌", "компенсация": "补偿", "расширение": "扩大、扩围", "процессуальный": "程序的", "право": "法、权利", "защита": "保障、保护", "правило": "规则", "ясный": "清楚的", "законопослушный": "守法的", "нарушение": "违法、违规", "верховенство": "至上、最高地位", "среда": "环境", "бизнес": "商业、生意", "вложения": "投入", "благосостояние": "福祉、民生", "доверие": "信任", "внутренний спрос": "内需", "признак": "标志", "модернизация": "现代化", "управление": "治理、管理", "выплата": "发放、支付", "космос": "太空、宇宙", "становиться": "成为", "инфраструктура": "基础设施", "держава": "大国、强国"};
-async function lookup(el){
+function lookup(el){
   const raw=el.textContent.replace(/[.,;:!?«»()]/g,'');
   const clean=raw.replace(/́/g,'').toLowerCase();
-  const pop=document.getElementById('pop'); pop.style.display='block';
-  const local=DICT[clean]||DICT[raw.replace(/́/g,'').toLowerCase()]; if(local){pop.innerHTML='<b class="rus">'+raw+'</b>：'+local+' <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span>'; return;} pop.innerHTML='<b class="rus">'+raw+'</b> 查询中… <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span>';
-  try{
-    const r=await fetch('https://ru.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext&format=json&origin=*&titles='+encodeURIComponent(clean));
-    const j=await r.json(); const pages=j.query.pages; const page=Object.values(pages)[0];
-    let txt=(page.extract||'').split('
-').filter(x=>x.trim()).slice(0,6).join('<br>');
-    pop.innerHTML='<b class="rus">'+raw+'</b> <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span><br>'+(txt||'词典里没查到这个形式，试试点原形或看下面讲解里的生词。');
-  }catch(e){ pop.innerHTML='<b class="rus">'+raw+'</b> 查询失败，网络不通时看讲解里的生词。'; }
+  const pop=document.getElementById('pop');
+  const local=DICT[clean];
+  pop.innerHTML='<b class="rus">'+raw+'</b>'+(local?'：'+local:'')+'<br><a href="https://ru.wiktionary.org/wiki/'+encodeURIComponent(clean)+'" target="_blank">在俄语词典里看完整释义</a> <span style="float:right;cursor:pointer;padding:4px 10px" onclick="document.getElementById('pop').style.display='none'">✕ 关闭</span>';
+  pop.style.display='block';
 }
 </script>
 </body></html>
