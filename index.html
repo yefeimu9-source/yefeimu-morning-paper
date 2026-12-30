@@ -360,11 +360,12 @@ button{padding:8px 18px;margin-right:8px;font-size:1em;cursor:pointer} .kw{color
 <script>function show(l){document.getElementById('zh').style.display=l=='zh'?'block':'none';document.getElementById('en').style.display=l=='en'?'block':'none';}</script>
 <div id="pop"></div>
 <script>
+const DICT={"государство": "state", "рынок капитала": "capital market", "временная мера": "temporary measure", "механизм": "mechanism", "суть": "essence", "субсидия": "subsidy", "издержки": "costs", "переход": "transition", "элита": "elite", "предсказывать": "to predict", "падение": "fall, decline", "компенсация": "compensation", "расширение": "expansion", "процессуальный": "procedural", "право": "law, right", "защита": "protection", "правило": "rule", "ясный": "clear", "законопослушный": "law-abiding", "нарушение": "violation", "верховенство": "supremacy", "среда": "environment", "бизнес": "business", "вложения": "investment", "благосостояние": "wellbeing", "доверие": "trust", "внутренний спрос": "domestic demand", "признак": "sign", "модернизация": "modernisation", "управление": "governance", "выплата": "payout", "космос": "space", "становиться": "to become", "инфраструктура": "infrastructure", "держава": "great power"};
 async function lookup(el){
   const raw=el.textContent.replace(/[.,;:!?«»()]/g,'');
   const clean=raw.replace(/́/g,'').toLowerCase();
   const pop=document.getElementById('pop'); pop.style.display='block';
-  pop.innerHTML='<b class="rus">'+raw+'</b> 查询中… <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span>';
+  const local=DICT[clean]||DICT[raw.replace(/́/g,'').toLowerCase()]; if(local){pop.innerHTML='<b class="rus">'+raw+'</b>：'+local+' <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span>'; return;} pop.innerHTML='<b class="rus">'+raw+'</b> 查询中… <span style="float:right;cursor:pointer" onclick="document.getElementById('pop').style.display='none'">✕</span>';
   try{
     const r=await fetch('https://ru.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext&format=json&origin=*&titles='+encodeURIComponent(clean));
     const j=await r.json(); const pages=j.query.pages; const page=Object.values(pages)[0];
